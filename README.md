@@ -1,16 +1,16 @@
 # Comment Front
 
-一个基于Vue 3和TypeScript的评论服务前端应用，使用gRPC与后端进行通信。
+一个基于Vue 3和TypeScript的评论服务前端应用，使用axios进行HTTP请求与后端通信。
 
 ## 项目介绍
 
-Comment Front是一个现代化的评论系统前端实现，提供完整的评论交互功能，包括评论的创建、查看和删除等操作。该项目采用Vue 3的组合式API和TypeScript开发，通过gRPC与后端服务进行高效通信。
+Comment Front是一个现代化的评论系统前端实现，提供完整的评论交互功能，包括评论的创建、查看和删除等操作。该项目采用Vue 3的组合式API和TypeScript开发，通过axios进行HTTP请求与后端服务通信。
 
 ## 技术栈
 
 - Vue 3（组合式API）
 - TypeScript
-- gRPC Web
+- Axios
 - Vite（构建工具）
 - Pinia（状态管理）
 
@@ -31,15 +31,7 @@ npm install
 # yarn install
 ```
 
-### 生成gRPC TypeScript类型
 
-项目使用Protocol Buffers定义接口，需要先生成对应的TypeScript类型定义：
-
-```bash
-npm run generate-proto
-```
-
-生成的类型文件将位于`src/proto`目录下。
 
 ### 启动开发服务器
 
@@ -63,7 +55,6 @@ npm run build
 ├── src/
 │   ├── components/      # Vue组件
 │   │   └── comment/     # 评论相关组件
-│   ├── proto/           # 自动生成的gRPC类型定义
 │   ├── services/        # 服务层，封装API调用
 │   ├── stores/          # Pinia状态管理
 │   ├── types/           # 自定义类型定义
@@ -71,9 +62,6 @@ npm run build
 │   ├── App.vue          # 应用根组件
 │   ├── main.ts          # 应用入口文件
 │   └── vite-env.d.ts    # Vite环境类型声明
-├── comment.proto        # gRPC接口定义文件
-├── scripts/             # 辅助脚本
-│   └── generate-proto.ts # 生成TypeScript类型的脚本
 └── package.json         # 项目配置和依赖管理
 ```
 
@@ -82,14 +70,14 @@ npm run build
 - **评论列表展示**：以清晰的结构展示评论内容和时间信息
 - **评论创建**：支持用户提交新评论
 - **评论删除**：允许用户删除自己的评论
-- **实时数据更新**：通过gRPC保持前端数据与后端的同步
+- **数据更新**：通过HTTP请求与后端进行数据交互
 - **响应式设计**：适配不同设备屏幕尺寸
 
 ## 配置说明
 
-### gRPC服务配置
+### HTTP服务配置
 
-gRPC客户端默认配置指向`localhost:50051`。如需修改服务端地址，可在`src/services/commentService.ts`文件中调整连接配置。
+HTTP客户端默认配置指向`http://127.0.0.1:8000`。如需修改服务端地址，可在`src/services/commentService.ts`文件中调整连接配置。
 
 ## 浏览器兼容性
 
