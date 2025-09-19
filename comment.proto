@@ -1,0 +1,121 @@
+syntax = "proto3";
+
+package comment.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// 评论服务定义
+service CommentService {
+  // 创建评论
+  rpc CreateComment (CreateCommentRequest) returns (Comment);
+
+  // 获取评论
+  rpc GetComment (GetCommentRequest) returns (CommentTree);
+
+  // 删除评论
+  rpc DeleteComment (DeleteCommentRequest) returns (DeleteResponse);
+}
+
+message CreateCommentRequest {
+  // 模块标识，用于区分不同业务模块
+  int32 module = 1;
+
+  // 资源ID，关联的业务资源唯一标识
+  string resource_id = 2;
+
+  // 用户信息
+  string user_id = 3;
+  string username = 4;
+  string avatar = 5;
+
+  // 评论内容，支持文本和表情
+  string content = 6;
+
+  // 评论层级关系
+  int64 parent_comment_id = 7;
+  int32 level = 8;
+  int64 root_comment_id = 9;
+}
+
+// Comment 评论消息
+// 包含评论的基本信息和回复列表
+message Comment {
+  // 业务模块标识
+  int32 module = 1;
+
+  // 资源唯一标识
+  string resource_id = 2;
+
+  // 评论唯一标识
+  int64 comment_id = 3;
+
+  // 用户相关字段
+  string user_id = 4;
+  string username = 5;
+  string avatar = 6;
+
+  // 评论内容
+  string content = 7;
+
+  // 评论层级信息
+  int32 level = 8;
+
+  // 评论点赞数
+  int64 like_count = 11;
+
+  // 评论回复数
+  int64 reply_count = 12;
+
+  // 回复评论列表
+  repeated Comment reply_comments = 9;
+
+  // 评论时间
+  google.protobuf.Timestamp create_time = 10;
+}
+
+message GetCommentRequest {
+  // 业务模块标识
+  int32 module = 1;
+
+  // 资源唯一标识
+  string resource_id = 2;
+
+  // 最大层级深度
+  int32 max_depth = 3;
+
+  // 分页参数
+  int32 page = 4;
+  int32 page_size = 5;
+
+  // 排序规则
+  enum SortType {
+    LIKE_COUNT_DESC = 0;  // 按点赞数降序（默认）
+    CREATE_TIME_DESC = 1; // 按创建时间降序
+  }
+  SortType sort_type = 6;
+}
+
+message CommentTree {
+  // 评论列表
+  repeated Comment comments = 1;
+}
+
+// 删除评论
+message DeleteCommentRequest {
+  // 业务模块标识
+  int32 module = 1;
+
+  // 资源唯一标识
+  string resource_id = 2;
+
+  // 评论唯一标识
+  int64 comment_id = 3;
+
+  // 用户相关字段
+  string user_id = 4;
+}
+
+message DeleteResponse {
+  // 删除结果
+  bool success = 1;
+}
